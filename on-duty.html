@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MIAMI MICE — ON DUTY 27</title>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@300;400;500;600;700&family=Anton&family=Barlow+Condensed:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+* { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior:smooth; }
+
+:root {
+  --fire-red:#e2231a;
+  --fire-red-dark:#a01510;
+  --ember:#ff5e1a;
+  --ash:#1a1a1a;
+  --steel:#3d3d3d;
+  --smoke:#888;
+  --hot-yellow:#ffd400;
+}
+
+body {
+  background:#0a0a0a;
+  color:#fff;
+  font-family:'Oswald', sans-serif;
+  overflow-x:hidden;
+}
+
+/* grain + scanline */
+body::before {
+  content:'';
+  position:fixed; inset:0;
+  background:repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(0,0,0,0.04) 2px, rgba(0,0,0,0.04) 3px);
+  pointer-events:none; z-index:50; mix-blend-mode:overlay;
+}
+
+/* heat haze vignette */
+.vignette {
+  position:fixed; inset:0; pointer-events:none; z-index:48;
+  background:radial-gradient(ellipse at 50% 50%, transparent 55%, rgba(0,0,0,0.6) 100%);
+}
+
+/* ── EMBERS ── */
+.embers { position:fixed; inset:0; pointer-events:none; z-index:3; overflow:hidden; }
+.ember {
+  position:absolute; bottom:-20px; width:4px; height:4px;
+  background:var(--ember); border-radius:50%;
+  box-shadow:0 0 8px 2px rgba(255,94,26,0.7);
+  animation:rise linear infinite;
+}
+@keyframes rise {
+  0% { transform:translateY(0) translateX(0); opacity:0; }
+  10% { opacity:1; } 90% { opacity:0.8; }
+  100% { transform:translateY(-105vh) translateX(40px); opacity:0; }
+}
+
+/* ═══ ALARM INTRO ═══ */
+#alarm-overlay {
+  position:fixed; inset:0; z-index:9999; background:#000;
+  display:flex; flex-direction:column; align-items:center; justify-content:center;
+  transition:opacity 0.7s ease, visibility 0.7s;
+}
+#alarm-overlay.hidden { opacity:0; visibility:hidden; }
+.alarm-light {
+  width:130px; height:130px; border-radius:50%; background:var(--fire-red);
+  animation:alarmPulse 0.7s ease-out infinite, alarmGlow 0.7s ease-in-out infinite;
+  margin-bottom:34px;
+}
+@keyframes alarmPulse { 0% { box-shadow:0 0 0 0 rgba(226,35,26,0.6); } 100% { box-shadow:0 0 0 70px rgba(226,35,26,0); } }
+@keyframes alarmGlow { 0%,100% { background:var(--fire-red-dark); } 50% { background:var(--fire-red); box-shadow:0 0 90px 24px rgba(226,35,26,0.8); } }
+.alarm-text {
+  font-family:'Anton', sans-serif; font-size:clamp(2rem,6vw,4rem);
+  text-transform:uppercase; letter-spacing:0.3em; color:var(--fire-red);
+  animation:alarmBlink 0.7s step-start infinite;
+}
+@keyframes alarmBlink { 50% { opacity:0.25; } }
+.alarm-sub {
+  font-family:'Barlow Condensed', sans-serif; font-size:1rem; letter-spacing:0.4em;
+  color:var(--smoke); text-transform:uppercase; margin-top:16px;
+}
+.alarm-progress {
+  width:220px; height:4px; background:#222; margin-top:28px; overflow:hidden;
+}
+.alarm-progress div { height:100%; width:0; background:var(--fire-red); animation:loadBar 2s ease forwards; }
+@keyframes loadBar { to { width:100%; } }
+
+/* ═══ HERO ═══ */
+.hero {
+  position:relative; min-height:100vh; display:flex; flex-direction:column;
+  justify-content:space-between; overflow:hidden; z-index:2;
+  perspective:1000px;
+}
+.hero-bg {
+  position:absolute; inset:0; z-index:0;
+  background:
+    linear-gradient(180deg, rgba(0,0,0,0.9) 0%, rgba(20,20,20,0.6) 40%, rgba(0,0,0,0.95) 100%),
+    radial-gradient(ellipse at 70% 35%, rgba(255,94,26,0.3) 0%, transparent 50%),
+    radial-gradient(ellipse at 30% 80%, rgba(226,35,26,0.2) 0%, transparent 50%),
+    linear-gradient(135deg, #1a1a1a 0%, #2b2b2b 50%, #0f0f0f 100%);
+  animation:bgFlicker 6s ease-in-out infinite;
+}
+@keyframes bgFlicker { 0%,100%,48%,52% { filter:brightness(1); } 50% { filter:brightness(1.18); } }
+.hero-bg::after {
+  content:''; position:absolute; top:0; right:0; bottom:0; width:30%;
+  background:
+    repeating-linear-gradient(0deg, #3a1512 0px, #3a1512 28px, #2a0f0c 28px, #2a0f0c 30px),
+    repeating-linear-gradient(90deg, #4a1c17 0px, #4a1c17 60px, #2a0f0c 60px, #2a0f0c 62px);
+  opacity:0.35;
+}
+
+/* searchlight sweep */
+.searchlight {
+  position:absolute; inset:0; z-index:1; pointer-events:none; overflow:hidden;
+}
+.searchlight::before {
+  content:''; position:absolute; top:-50%; left:-30%; width:40%; height:200%;
+  background:linear-gradient(90deg, transparent, rgba(255,212,0,0.06), transparent);
+  transform:rotate(20deg); animation:sweep 7s ease-in-out infinite;
+}
+@keyframes sweep { 0%,100% { left:-30%; } 50% { left:90%; } }
+
+.warning-stripe {
+  position:relative; z-index:3; height:14px;
+  background:repeating-linear-gradient(45deg, var(--hot-yellow), var(--hot-yellow) 22px, #000 22px, #000 44px);
+  animation:stripeMove 20s linear infinite; background-size:62px 62px;
+}
+@keyframes stripeMove { to { background-position:62px 0; } }
+
+.hero-top { position:relative; z-index:3; padding:50px 50px 0; }
+.kicker {
+  display:inline-flex; align-items:center; gap:12px;
+  font-family:'Barlow Condensed', sans-serif; font-size:1rem; letter-spacing:0.35em;
+  color:var(--smoke); text-transform:uppercase; margin-bottom:24px;
+  opacity:0; animation:slideIn 0.6s ease forwards 2.4s;
+}
+.kicker::before { content:''; width:40px; height:2px; background:var(--fire-red); }
+
+.hero-headline {
+  font-family:'Anton', sans-serif; font-size:clamp(3rem, 9vw, 8rem);
+  line-height:0.92; text-transform:uppercase;
+}
+.hero-headline span { display:inline-block; opacity:0; animation:slideIn 0.6s ease forwards; }
+.hero-headline .l1 { color:#fff; animation-delay:2.5s; }
+.hero-headline .l2 { color:var(--fire-red); animation-delay:2.65s; text-shadow:0 0 40px rgba(226,35,26,0.5); }
+.hero-headline .l3 { color:transparent; -webkit-text-stroke:2px #fff; animation-delay:2.8s; }
+.hero-headline .dot { color:var(--fire-red); -webkit-text-stroke:0; }
+@keyframes slideIn { from { opacity:0; transform:translateX(-40px); } to { opacity:1; transform:translateX(0); } }
+
+.hero-center { position:relative; z-index:3; flex:1; display:flex; align-items:center; justify-content:center; padding:20px; }
+.station-badge { text-align:center; position:relative; transform-style:preserve-3d; transition:transform 0.1s ease-out; }
+.station-badge .label {
+  font-family:'Barlow Condensed', sans-serif; font-size:1.4rem; letter-spacing:0.5em;
+  color:var(--smoke); text-transform:uppercase; margin-bottom:-10px;
+}
+.station-badge .number {
+  font-family:'Anton', sans-serif; font-size:clamp(10rem, 30vw, 24rem); line-height:0.8;
+  color:transparent; -webkit-text-stroke:3px var(--fire-red); position:relative;
+  animation:numberGlow 3s ease-in-out infinite;
+}
+@keyframes numberGlow {
+  0%,100% { text-shadow:0 0 60px rgba(226,35,26,0.3); }
+  50% { text-shadow:0 0 120px rgba(255,94,26,0.7), 0 0 40px rgba(226,35,26,0.5); }
+}
+.station-badge .sublabel {
+  font-family:'Barlow Condensed', sans-serif; font-size:1.2rem; letter-spacing:0.4em;
+  color:#fff; text-transform:uppercase; margin-top:-10px;
+}
+
+.hero-bottom {
+  position:relative; z-index:3; padding:0 50px 50px;
+  display:flex; justify-content:space-between; align-items:flex-end; flex-wrap:wrap; gap:20px;
+}
+.hero-tagline {
+  font-family:'Barlow Condensed', sans-serif; font-size:1.1rem; letter-spacing:0.1em;
+  color:var(--smoke); text-transform:uppercase; max-width:400px; line-height:1.5;
+}
+.hero-tagline strong { color:#fff; }
+.scroll-hint {
+  font-family:'Barlow Condensed', sans-serif; font-size:0.95rem; letter-spacing:0.3em;
+  color:var(--fire-red); text-transform:uppercase; animation:pulse-fade 2s ease-in-out infinite;
+}
+@keyframes pulse-fade { 0%,100% { opacity:0.4; } 50% { opacity:1; } }
+
+/* ═══ STATS COUNTER BAR ═══ */
+.stats-bar {
+  position:relative; z-index:3; background:#000;
+  border-top:2px solid var(--fire-red); border-bottom:2px solid var(--fire-red);
+  display:grid; grid-template-columns:repeat(4,1fr);
+}
+.stat-cell {
+  text-align:center; padding:30px 10px; border-right:1px solid #222;
+}
+.stat-cell:last-child { border-right:none; }
+.stat-cell .num {
+  font-family:'Anton', sans-serif; font-size:clamp(2.5rem,5vw,4rem); color:var(--fire-red); line-height:1;
+}
+.stat-cell .lbl {
+  font-family:'Barlow Condensed', sans-serif; font-size:0.85rem; letter-spacing:0.2em;
+  color:var(--smoke); text-transform:uppercase; margin-top:6px;
+}
+
+/* ═══ TICKER ═══ */
+.ticker-bar {
+  position:relative; z-index:3; background:var(--fire-red); overflow:hidden;
+  white-space:nowrap; padding:10px 0; border-bottom:2px solid #000;
+}
+.ticker-inner {
+  display:inline-block; animation:ticker 25s linear infinite;
+  font-family:'Barlow Condensed', sans-serif; font-weight:700; font-size:1.1rem;
+  letter-spacing:0.25em; text-transform:uppercase; color:#fff;
+}
+.ticker-inner span { margin:0 30px; }
+@keyframes ticker { from { transform:translateX(0); } to { transform:translateX(-50%); } }
+
+/* ═══ DATES ═══ */
+.dates-section {
+  position:relative; z-index:2;
+  background:linear-gradient(180deg, #141414 0%, #0a0a0a 100%); padding:100px 50px;
+}
+.section-head {
+  max-width:1100px; margin:0 auto 60px; border-bottom:3px solid var(--fire-red);
+  padding-bottom:24px; display:flex; align-items:flex-end; justify-content:space-between;
+  flex-wrap:wrap; gap:16px;
+}
+.section-head h2 {
+  font-family:'Anton', sans-serif; font-size:clamp(2.5rem, 6vw, 5rem);
+  text-transform:uppercase; line-height:0.9; color:#fff;
+}
+.section-head h2 span { color:var(--fire-red); }
+.section-head .meta {
+  font-family:'Barlow Condensed', sans-serif; font-size:1.1rem; letter-spacing:0.2em;
+  color:var(--smoke); text-transform:uppercase;
+}
+
+.dates-list { max-width:1100px; margin:0 auto; }
+.date-row {
+  display:grid; grid-template-columns:60px 140px 1fr auto; gap:24px; align-items:center;
+  padding:28px 20px; border-bottom:1px solid var(--steel);
+  transition:all 0.25s ease; position:relative; opacity:0; transform:translateY(20px);
+}
+.date-row.visible { opacity:1; transform:translateY(0); }
+.date-row::before {
+  content:''; position:absolute; left:0; top:0; bottom:0; width:4px; background:var(--fire-red);
+  transform:scaleY(0); transition:transform 0.25s ease;
+}
+.date-row:hover { background:rgba(226,35,26,0.08); transform:translateX(6px); }
+.date-row:hover::before { transform:scaleY(1); }
+.date-row:hover .row-num { color:var(--fire-red); }
+.row-num { font-family:'Anton', sans-serif; font-size:1.5rem; color:var(--steel); transition:color 0.25s; }
+.date-block { text-align:center; border-right:2px solid var(--steel); padding-right:20px; }
+.date-block .day { font-family:'Anton', sans-serif; font-size:3rem; line-height:0.9; color:var(--fire-red); }
+.date-block .month { font-family:'Barlow Condensed', sans-serif; font-size:1.1rem; letter-spacing:0.3em; color:#fff; text-transform:uppercase; }
+.date-block .year { font-family:'Barlow Condensed', sans-serif; font-size:0.85rem; letter-spacing:0.2em; color:var(--smoke); }
+.event-info h3 { font-family:'Oswald', sans-serif; font-weight:600; font-size:1.6rem; text-transform:uppercase; color:#fff; letter-spacing:0.02em; margin-bottom:4px; }
+.event-info .location { font-family:'Barlow Condensed', sans-serif; font-size:1.05rem; letter-spacing:0.1em; color:var(--smoke); text-transform:uppercase; }
+.event-info .location::before { content:'📍 '; }
+.event-info .time { font-family:'Barlow Condensed', sans-serif; font-size:0.95rem; letter-spacing:0.1em; color:var(--fire-red); text-transform:uppercase; margin-top:4px; }
+.event-status {
+  font-family:'Barlow Condensed', sans-serif; font-size:0.85rem; font-weight:600;
+  letter-spacing:0.2em; text-transform:uppercase; padding:8px 18px; border:2px solid; white-space:nowrap;
+}
+.status-soon { color:var(--hot-yellow); border-color:var(--hot-yellow); animation:statusBlink 1.5s ease-in-out infinite; }
+.status-standby { color:var(--smoke); border-color:var(--steel); }
+@keyframes statusBlink { 0%,100% { opacity:1; } 50% { opacity:0.4; } }
+
+/* ═══ FOOTER ═══ */
+.foot {
+  position:relative; z-index:2; background:#000;
+  border-top:14px solid transparent;
+  border-image:repeating-linear-gradient(45deg, var(--hot-yellow), var(--hot-yellow) 22px, #000 22px, #000 44px) 14;
+  padding:60px 50px 40px; text-align:center;
+}
+.foot .logo { font-family:'Anton', sans-serif; font-size:2.5rem; text-transform:uppercase; color:#fff; letter-spacing:0.05em; }
+.foot .logo span { color:var(--fire-red); }
+.foot .sub { font-family:'Barlow Condensed', sans-serif; font-size:1rem; letter-spacing:0.3em; color:var(--smoke); text-transform:uppercase; margin-top:12px; }
+.back-btn {
+  display:inline-block; margin-top:30px; font-family:'Barlow Condensed', sans-serif;
+  font-size:1rem; letter-spacing:0.2em; text-transform:uppercase; color:#fff;
+  text-decoration:none; border:2px solid var(--fire-red); padding:12px 28px; transition:all 0.2s;
+}
+.back-btn:hover { background:var(--fire-red); box-shadow:0 0 30px rgba(226,35,26,0.5); }
+
+@media(max-width:768px) {
+  .hero-top, .hero-bottom { padding-left:24px; padding-right:24px; }
+  .dates-section { padding:60px 24px; }
+  .date-row { grid-template-columns:40px 80px 1fr; gap:14px; }
+  .date-row:hover { transform:none; }
+  .event-status { grid-column:2 / 4; justify-self:start; margin-top:8px; }
+  .date-block .day { font-size:2rem; }
+  .date-block { padding-right:10px; }
+  .event-info h3 { font-size:1.2rem; }
+  .stats-bar { grid-template-columns:repeat(2,1fr); }
+  .stat-cell:nth-child(2) { border-right:none; }
+  .stat-cell:nth-child(1), .stat-cell:nth-child(2) { border-bottom:1px solid #222; }
+}
+</style>
+</head>
+<body>
+
+<!-- ALARM INTRO -->
+<div id="alarm-overlay">
+  <div class="alarm-light"></div>
+  <div class="alarm-text">Einsatz</div>
+  <div class="alarm-sub">Station 27 wird alarmiert...</div>
+  <div class="alarm-progress"><div></div></div>
+</div>
+
+<div class="vignette"></div>
+<div class="embers" id="embers"></div>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-bg"></div>
+  <div class="searchlight"></div>
+  <div class="warning-stripe"></div>
+
+  <div class="hero-top">
+    <div class="kicker">Miami Mice — Männerballett</div>
+    <h1 class="hero-headline">
+      <span class="l1">RHYTHM<span class="dot">.</span></span><br>
+      <span class="l2">PASSION<span class="dot">.</span></span><br>
+      <span class="l3">ON DUTY<span class="dot">.</span></span>
+    </h1>
+  </div>
+
+  <div class="hero-center">
+    <div class="station-badge" id="badge">
+      <div class="label">Station</div>
+      <div class="number">27</div>
+      <div class="sublabel">Always On Duty</div>
+    </div>
+  </div>
+
+  <div class="hero-bottom">
+    <div class="hero-tagline">
+      <strong>Wenn der Alarm geht, sind wir da.</strong><br>
+      Die offiziellen Auftritts-Termine der Miami Mice. Heiß. Laut. Unaufhaltsam.
+    </div>
+    <div class="scroll-hint">↓ Termine ↓</div>
+  </div>
+</div>
+
+<!-- STATS -->
+<div class="stats-bar">
+  <div class="stat-cell"><div class="num" data-target="7">0</div><div class="lbl">Einsätze</div></div>
+  <div class="stat-cell"><div class="num" data-target="27">0</div><div class="lbl">Station</div></div>
+  <div class="stat-cell"><div class="num" data-target="100" data-suffix="%">0</div><div class="lbl">Leidenschaft</div></div>
+  <div class="stat-cell"><div class="num" data-target="0" data-suffix="" data-text="∞">0</div><div class="lbl">Limit</div></div>
+</div>
+
+<!-- TICKER -->
+<div class="ticker-bar">
+  <div class="ticker-inner">
+    <span>🔥 Saison 2025 / 2026</span><span>★</span><span>7 Einsätze geplant</span><span>★</span><span>Always On Duty</span><span>★</span><span>Miami Mice Station 27</span><span>★</span>
+    <span>🔥 Saison 2025 / 2026</span><span>★</span><span>7 Einsätze geplant</span><span>★</span><span>Always On Duty</span><span>★</span><span>Miami Mice Station 27</span><span>★</span>
+  </div>
+</div>
+
+<!-- DATES -->
+<div class="dates-section">
+  <div class="section-head">
+    <h2>DIE <span>EINSÄTZE</span></h2>
+    <div class="meta">Saison 2025 / 2026 — 7 Termine</div>
+  </div>
+  <div class="dates-list">
+    <div class="date-row"><div class="row-num">01</div><div class="date-block"><div class="day">00</div><div class="month">MON</div><div class="year">2025</div></div><div class="event-info"><h3>Auftritt #1 — Platzhalter</h3><div class="location">Location folgt</div><div class="time">Einlass / Uhrzeit folgt</div></div><div class="event-status status-soon">Bald</div></div>
+    <div class="date-row"><div class="row-num">02</div><div class="date-block"><div class="day">00</div><div class="month">MON</div><div class="year">2025</div></div><div class="event-info"><h3>Auftritt #2 — Platzhalter</h3><div class="location">Location folgt</div><div class="time">Einlass / Uhrzeit folgt</div></div><div class="event-status status-standby">Standby</div></div>
+    <div class="date-row"><div class="row-num">03</div><div class="date-block"><div class="day">00</div><div class="month">MON</div><div class="year">2026</div></div><div class="event-info"><h3>Auftritt #3 — Platzhalter</h3><div class="location">Location folgt</div><div class="time">Einlass / Uhrzeit folgt</div></div><div class="event-status status-standby">Standby</div></div>
+    <div class="date-row"><div class="row-num">04</div><div class="date-block"><div class="day">00</div><div class="month">MON</div><div class="year">2026</div></div><div class="event-info"><h3>Auftritt #4 — Platzhalter</h3><div class="location">Location folgt</div><div class="time">Einlass / Uhrzeit folgt</div></div><div class="event-status status-standby">Standby</div></div>
+    <div class="date-row"><div class="row-num">05</div><div class="date-block"><div class="day">00</div><div class="month">MON</div><div class="year">2026</div></div><div class="event-info"><h3>Auftritt #5 — Platzhalter</h3><div class="location">Location folgt</div><div class="time">Einlass / Uhrzeit folgt</div></div><div class="event-status status-standby">Standby</div></div>
+    <div class="date-row"><div class="row-num">06</div><div class="date-block"><div class="day">00</div><div class="month">MON</div><div class="year">2026</div></div><div class="event-info"><h3>Auftritt #6 — Platzhalter</h3><div class="location">Location folgt</div><div class="time">Einlass / Uhrzeit folgt</div></div><div class="event-status status-standby">Standby</div></div>
+    <div class="date-row"><div class="row-num">07</div><div class="date-block"><div class="day">00</div><div class="month">MON</div><div class="year">2026</div></div><div class="event-info"><h3>Auftritt #7 — Platzhalter</h3><div class="location">Location folgt</div><div class="time">Einlass / Uhrzeit folgt</div></div><div class="event-status status-standby">Standby</div></div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<div class="foot">
+  <div class="logo">MIAMI <span>MICE</span></div>
+  <div class="sub">Station 27 — Always On Duty</div>
+  <a href="index.html" class="back-btn">← Zurück zum Management</a>
+</div>
+
+<script>
+// Alarm intro
+window.addEventListener('load', () => {
+  setTimeout(() => { document.getElementById('alarm-overlay').classList.add('hidden'); }, 2200);
+});
+
+// Embers
+const emberContainer = document.getElementById('embers');
+function spawnEmber() {
+  const e = document.createElement('div');
+  e.className = 'ember';
+  e.style.left = Math.random()*100 + '%';
+  const dur = 4 + Math.random()*5;
+  e.style.animationDuration = dur + 's';
+  const size = 2 + Math.random()*4;
+  e.style.width = size + 'px'; e.style.height = size + 'px';
+  if (Math.random() > 0.5) e.style.background = 'var(--hot-yellow)';
+  emberContainer.appendChild(e);
+  setTimeout(() => e.remove(), dur*1000);
+}
+setInterval(spawnEmber, 220);
+
+// 3D tilt on station badge
+const badge = document.getElementById('badge');
+document.querySelector('.hero').addEventListener('mousemove', (ev) => {
+  const r = badge.getBoundingClientRect();
+  const cx = r.left + r.width/2, cy = r.top + r.height/2;
+  const dx = (ev.clientX - cx) / r.width;
+  const dy = (ev.clientY - cy) / r.height;
+  badge.style.transform = `rotateY(${dx*16}deg) rotateX(${-dy*16}deg) scale(1.03)`;
+});
+document.querySelector('.hero').addEventListener('mouseleave', () => {
+  badge.style.transform = 'rotateY(0) rotateX(0) scale(1)';
+});
+
+// Reveal date rows
+const rows = document.querySelectorAll('.date-row');
+const obs = new IntersectionObserver((entries) => {
+  entries.forEach((entry, i) => {
+    if (entry.isIntersecting) {
+      setTimeout(() => entry.target.classList.add('visible'), i*60);
+      obs.unobserve(entry.target);
+    }
+  });
+}, { threshold:0.2 });
+rows.forEach(r => obs.observe(r));
+
+// Animated counters
+const counters = document.querySelectorAll('.stat-cell .num');
+const cObs = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (!entry.isIntersecting) return;
+    const el = entry.target;
+    if (el.dataset.text) { el.textContent = el.dataset.text; cObs.unobserve(el); return; }
+    const target = +el.dataset.target;
+    const suffix = el.dataset.suffix || '';
+    let cur = 0;
+    const step = Math.max(1, Math.ceil(target/40));
+    const iv = setInterval(() => {
+      cur += step;
+      if (cur >= target) { cur = target; clearInterval(iv); }
+      el.textContent = cur + suffix;
+    }, 35);
+    cObs.unobserve(el);
+  });
+}, { threshold:0.5 });
+counters.forEach(c => cObs.observe(c));
+</script>
+</body>
+</html>
