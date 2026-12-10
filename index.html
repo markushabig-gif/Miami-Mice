@@ -1,10 +1,43 @@
 <!doctype html>
 <html lang="de">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>www.miami-mice.de</title>
-  <style>body{margin:0;min-height:100vh;min-height:100svh;display:grid;place-items:center;background:#fff;color:#161616;font:400 1.25rem system-ui,sans-serif}</style>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex"><meta name="theme-color" content="#141821">
+<title>Fundbüro · 07/B</title>
+<style>
+:root{color-scheme:dark;--shell:#242a33;--ink:#f7ecdb;--muted:#bbb1a7;--pink:#ff99ac;--mint:#93ffd2}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;min-height:100svh;display:grid;place-items:center;padding:clamp(12px,4vw,36px);color:var(--ink);font:1rem/1.5 system-ui,sans-serif;background:radial-gradient(ellipse at 16% 12%,#42252f,transparent 58%),radial-gradient(ellipse at 86% 76%,#22363d,transparent 55%),#141821}
+main{width:min(100%,520px);border:1px solid #54505a;background:var(--shell);padding:clamp(14px,5vw,36px);border-radius:24px;box-shadow:0 24px 70px #0008,inset 0 1px #ffffff18}
+header{margin-bottom:20px}.tag,.serial,.displayLabel,.hint{font:700 .72rem/1.4 ui-monospace,monospace;letter-spacing:.14em}.tag{color:var(--pink)}.serial{color:var(--muted);float:right}h1{font-size:clamp(1.65rem,6vw,2.4rem);line-height:1.1;margin:.35rem 0 .45rem;letter-spacing:-.04em}p{margin:.35rem 0}
+.radio{border:3px solid #151820;border-radius:14px;background:repeating-linear-gradient(#182825 0 3px,#13231f 3px 4px);color:var(--mint);padding:14px 16px;box-shadow:inset 0 1px 14px #0009}.displayLabel{display:flex;align-items:center;gap:8px}.led{width:7px;height:7px;background:currentColor;border-radius:50%;box-shadow:0 0 9px currentColor}#signal{font:600 .93rem/1.5 ui-monospace,monospace;min-height:3em;margin:.55em 0 .15em}
+.notes{margin:16px 0 0;border:1px solid #4f505b;border-radius:12px;padding:0 12px}.notes summary{cursor:pointer;min-height:44px;display:list-item;padding:11px 0;color:#eadac8}.notes ol{margin:0 0 13px;padding-left:23px;font-size:.88rem;color:#eadac8}.notes li+li{margin-top:5px}
+form{margin-top:15px}.hint{display:block;color:var(--muted);margin:0 0 8px}button,input{font:inherit;border:1px solid #626576;border-radius:10px;min-height:46px;color:var(--ink)}input{background:#161b23;min-width:0;width:100%;padding:8px 12px;font:700 1.15rem ui-monospace,monospace;letter-spacing:.25em}button{background:#53404d;padding:8px 15px;cursor:pointer;font-weight:700}button:hover{background:#6b4c60}button:active{transform:translateY(1px)}:focus-visible{outline:2px solid var(--pink);outline-offset:3px}.entry{display:grid;grid-template-columns:1fr auto;gap:8px}#found{margin-top:14px;border:1px dashed #c8958c;border-radius:12px;background:#302a32;padding:13px 15px}#found strong{color:var(--pink)}.stamp{display:inline-block;margin-top:7px;border:1px solid currentColor;padding:2px 6px;transform:rotate(-4deg);font:700 .72rem ui-monospace,monospace}.signed{margin-top:17px;text-align:right;color:var(--muted);font:600 .66rem ui-monospace,monospace;letter-spacing:.12em}
+.hero{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:17px 0 0;padding:13px 15px;min-height:54px;border-radius:11px;background:var(--pink);color:#281824;text-decoration:none;font-weight:800}.hero:hover{background:#ffb5c2}.hero span{flex:none}.extras{margin-top:16px}.extras>summary{cursor:pointer;color:var(--muted);font:700 .75rem/1.5 ui-monospace,monospace;letter-spacing:.08em;padding:11px 0;min-height:44px}.extras[open]>summary{margin-bottom:3px}
+</style>
 </head>
-<body><main>www.miami-mice.de</main></body>
-</html>
+<body><main>
+<header><span class="tag">FUNDBÜRO 305</span><span class="serial">NR. 07/B</span><h1>Gerät ohne Besitzer</h1><p>Lag unter einer rosa Liege. War noch an.</p></header>
+<a class="hero" href="https://www.youtube.com/watch?v=ZhHqOenV9P8">David Hasselhoff · Hooked on a Feeling <span aria-hidden="true">↗</span></a>
+<details class="extras"><summary>Funkgerät einschalten</summary>
+<section class="radio" aria-label="Funkdisplay"><div class="displayLabel"><span class="led" aria-hidden="true"></span> EMPFANG</div><p id="signal" role="status">Rauschen. Dazwischen drei kurze Töne.</p></section>
+<details class="notes"><summary>Zettel im Batteriefach</summary><ol>
+<li>Vier Liegen. Drei sind mit Handtüchern blockiert. Wie viele sind frei?</li>
+<li>Zwei Palmen. An jeder hängen drei Kokosnüsse. Wie viele insgesamt?</li>
+<li>Acht Eiswürfel im Becher. Einer ist geschmolzen. Wie viele Würfel sind noch da?</li>
+</ol></details>
+<form id="receiver"><label class="hint" for="channel">KANAL · 3 ZIFFERN</label><div class="entry"><input id="channel" type="text" inputmode="numeric" maxlength="3" autocomplete="off" placeholder="···"><button type="submit">Reinhören</button></div></form>
+<section id="found" hidden><strong>Abschrift · 02:17</strong><p>Der Flamingo ist nicht entlaufen. Er hat sich selbst freigenommen.</p><span class="stamp">AKTE GESCHLOSSEN</span></section>
+<noscript><p>Zum Reinhören muss JavaScript eingeschaltet sein.</p></noscript>
+</details>
+<div class="signed">OCEAN DRIVE · NACHTSCHICHT</div>
+</main>
+<script>
+const form=document.getElementById('receiver'),input=document.getElementById('channel'),signal=document.getElementById('signal'),found=document.getElementById('found');
+form.addEventListener('submit',event=>{
+  event.preventDefault();
+  const code=input.value.trim();
+  found.hidden=code!=='167';
+  signal.textContent=code==='167'?'Kanal 167 · Nachricht empfangen.':!/^\d{3}$/.test(code)?'Das Gerät nimmt nur drei Ziffern.':'Nur Rauschen. Versuch einen anderen Kanal.';
+});
+</script>
+</body></html>
