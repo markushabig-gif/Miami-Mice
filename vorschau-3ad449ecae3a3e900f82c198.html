@@ -307,6 +307,10 @@ body.contact-open{overflow:hidden}.flying-print{position:fixed;z-index:95;pointe
 #termine .tour-lineup-note{margin-top:12px;color:#dac4ed;font:650 12px/1.5 var(--mono,monospace)}
 #termine .tour-headliner{display:inline-flex;align-items:center;gap:4px;flex-wrap:wrap;max-width:100%;margin-top:6px;padding:2px 6px;border:1px solid #76578e;border-radius:4px;background:linear-gradient(180deg,#31203e,#1b1528);color:#eadaff;font:650 10px/1.35 var(--mono,monospace);letter-spacing:.045em;text-transform:uppercase;vertical-align:top}
 #termine .tour-headliner strong{font-weight:850;color:#fff4ff}
+@supports ((background-clip:text) or (-webkit-background-clip:text)){
+#termine .tour-headliner strong{background:linear-gradient(180deg,#fff 15%,#f8eaff 40%,#c4a4e1 50%,#fff5ff 58%,#e1c7ff 85%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 3px #d599ff90)}
+}
+@media(forced-colors:active){#termine .tour-headliner strong{background:none;color:CanvasText;filter:none}}
 </style></head><body id="top"><input id="door-state" class="door-state" type="checkbox" checked tabindex="-1" aria-label="Tor-Intro überspringen"><aside id="callout" aria-labelledby="call-title">
 <div class="shutter"><div class="station-sign"><h2 id="call-title">Station <b>27</b></h2><small>Funkverbindung steht.</small><div class="door-meter" aria-hidden="true"><i></i></div></div><div class="seal"></div></div>
 <div class="floor-jet" aria-hidden="true"><i></i><i></i><i></i></div>
