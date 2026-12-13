@@ -94,7 +94,10 @@ html:has(#callout[open]) { overflow:hidden }
   background:#ffabd8; left:-2px; box-shadow:0 0 8px #ff1682,0 0 20px 4px #ff1682aa;
 }
 .station-sign::after { left:auto; right:-2px; background:#bbffff; box-shadow:0 0 8px #1de2ff,0 0 20px 4px #1de2ff99 }
-.station-emblem { width:clamp(94px,min(36vw,19vh),185px); display:block }
+.station-wordmark {
+  display:block; width:min(76vw,350px,48vh); width:min(76vw,350px,48svh); height:auto;
+  filter:drop-shadow(0 0 14px #ff388f55);
+}
 .station-sign h2 {
   margin:12px 0 7px; line-height:1; letter-spacing:-.056em; font-size:clamp(32px,12.3vw,82px);
   filter:drop-shadow(0 3px #5e214b); padding-inline:.13em;
@@ -114,12 +117,14 @@ html:has(#callout[open]) { overflow:hidden }
 .bay-open {
   display:flex; align-items:center; justify-content:center; gap:13px;
   margin-top:clamp(20px,3.8vh,35px); min-height:52px; min-width:min(64vw,244px);
-  border:1px solid #ffbcdf; border-radius:9px; box-shadow:0 4px #a13069,0 4px 24px #ee257954;
-  color:#2a0c21; background:linear-gradient(#ffabd5,#ff64ac); touch-action:manipulation;
+  border:1px solid #ff82bc; border-radius:9px; box-shadow:0 3px #40233e,0 0 20px #ff388f3d;
+  color:#ffbadd; background:#1a1226; touch-action:manipulation;
   font:900 italic clamp(19px,4vw,24px)/1 var(--display); text-transform:uppercase; letter-spacing:-.03em;
 }
-.bay-open:hover { background:#ffbddd }
-.bay-open:active { transform:translateY(3px); box-shadow:0 1px #a13069 }
+.bay-open svg{color:#8bfff1}
+.bay-open:hover { background:#34192b }
+.bay-open:focus-visible { outline:2px solid #8bfff1;outline-offset:4px }
+.bay-open:active { transform:translateY(2px); box-shadow:0 1px #40233e }
 .door-skip {
   position:absolute; top:max(12px,env(safe-area-inset-top)); right:max(6%,env(safe-area-inset-right));
   min-height:44px; padding:0 14px; font:700 13px var(--mono);
@@ -136,14 +141,14 @@ html:has(#callout[open]) { overflow:hidden }
 }
 @media (max-height:540px) {
   .station-sign { padding:14px 8px; width:min(76vw,410px) }
-  .station-emblem { width:min(21vh,100px) }
+  .station-wordmark { width:min(62vw,250px,42vh); width:min(62vw,250px,42svh) }
   .station-sign h2 { font-size:min(10vw,11vh); margin:5px 0 }
   .bay-open { min-height:44px; margin-top:12px; font-size:17px }
   .door-skip { top:5px; right:5px; font-size:11px }
 }
 @media (max-height:330px) {
-  .station-emblem { display:none }
-  .station-sign { align-self:end; margin-bottom:28px }
+  .station-wordmark { width:min(60vw,140px,40svh) }
+  .station-sign { align-self:end; margin-bottom:24px; padding-block:8px }
 }
 .door-replay[hidden] { display:none }
 .hero .floor,.hero .glow,.hero .beacons,.hero .particles,.hero .smoke,.hero .orbit{display:none}
@@ -535,27 +540,7 @@ body.contact-open{overflow:hidden}.flying-print{position:fixed;z-index:95;pointe
 <dialog id="callout" aria-labelledby="call-title" aria-describedby="dispatch">
   <div class="shutter">
     <div class="station-sign">
-      <svg viewBox="0 0 180 120" class="station-emblem" aria-label="Miami Mice" role="img">
-        <defs>
-          <linearGradient id="sunset" x2="0" y2="1">
-            <stop stop-color="#ffce6c"/><stop offset=".45" stop-color="#ff5782"/><stop offset="1" stop-color="#fd1391"/>
-          </linearGradient>
-          <g id="palm">
-            <path d="M-2 43Q3 30 0 0Q8 14 3 43ZM0 0Q-16 -18 -29 2Q-16 -4 0 0Q-19 -2 -21 17Q-9 5 0 0Q-9 5 -5 21L1 2Q11 4 17 13Q14 2 3 -1Q13 -7 24 -3Q17 -13 1 -4Q6 -13 15 -16Q3 -18 0 -7Q-5 -19 -16 -16Z"/>
-          </g>
-        </defs>
-        <circle cx="90" cy="54" r="49" fill="url(#sunset)"/>
-        <path stroke="#1b1026" stroke-width="3" d="M40 43H140M40 52H140M40 62H140M40 73H140M45 85H135"/>
-        <g fill="#1b1026">
-          <use href="#palm" transform="translate(61 44) rotate(10) scale(.94)"/>
-          <use href="#palm" transform="translate(118 35) rotate(-11) scale(-1.18 1.18)"/>
-          <path d="M40 81H140V105H40Z"/>
-        </g>
-        <path stroke="#7bfff0" stroke-width="3" d="M5 74H30M12 81H37M150 74H175M143 81H168"/>
-        <path fill="#130e23" stroke="#ff77ba" stroke-width="2" d="M29 61Q90 48 151 61L145 93 90 115 35 93Z"/>
-        <text x="90" y="84" fill="#fff5fc" text-anchor="middle" style="font:italic 1000 17px var(--display);letter-spacing:-.06em">MIAMI MICE</text>
-        <path fill="none" stroke="#72f8ef" stroke-width="3" d="M68 92L90 101 112 92"/>
-      </svg>
+      <img class="station-wordmark" width="651" height="339" decoding="async" src="./mm-fast-7c392-asset-ca72dac18b.webp" alt="Miami Mice – On Duty 27">
       <h2 id="call-title"><span>Station</span> <b>27</b></h2>
       <p id="dispatch">Einsatzort Tanzfläche</p>
       <button class="bay-open" type="button" autofocus>
