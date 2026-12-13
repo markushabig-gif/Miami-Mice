@@ -1085,7 +1085,7 @@ function medium(index) {
   if(!img.dataset.thumbnail){img.src=frames[index].querySelector('img').src;img.dataset.thumbnail='true'}
   const group = Math.floor(index/8);
   if(!stripFiles.has(group)) {
-    const file = './mm-fast-7c392-strip-'+String(group+1).padStart(2,'0')+'.json';
+    const file = './mm-fast-7c392-strip-'+String(group+1).padStart(2,'0')+'.json'+(group===4?'?v=grill':'');
     stripFiles.set(group,fetch(file).then(r=>{if(!r.ok)throw new Error('Trip image unavailable');return r.json()}));
   }
   stripFiles.get(group).then(images=>{
