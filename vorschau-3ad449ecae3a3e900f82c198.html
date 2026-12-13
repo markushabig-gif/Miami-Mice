@@ -310,12 +310,16 @@ body.contact-open{overflow:hidden}.flying-print{position:fixed;z-index:95;pointe
 }
 /* Reveal the scene, then sweep the glasses. Opening the gate again resets the sequence. */
 @media (prefers-reduced-motion:no-preference) and (forced-colors:none) {
-  #callout[open] ~ main .sun-halo { opacity:0 }
-  #callout:not([open]) ~ main .visual::before {animation:stage-ignite .32s .5s ease-out backwards}
-  #callout:not([open]) ~ main .mascot-sign {animation:mascot-ignite .28s .5s ease-out backwards}
-  #callout:not([open]) ~ main .sun-halo {animation:sign-on .34s .5s ease-out backwards}
-  #callout:not([open]) ~ main .lens-glint {animation:lens-pass 3s .83s linear infinite both}
-  #callout:not([open]) ~ main .mascot-sign::after {animation:glasses-spark 3s .83s ease-out infinite both}
+  #callout[open] ~ main .sun-halo,
+  #callout[open] ~ main .visual::before {opacity:0}
+  #callout[open] ~ main .mascot-sign,
+  #callout[open] ~ main .wordmark {opacity:.42;filter:brightness(.58) saturate(.52)}
+  #callout:not([open]) ~ main .visual::before {animation:stage-ignite .32s 1s ease-out backwards}
+  #callout:not([open]) ~ main .mascot-sign,
+  #callout:not([open]) ~ main .wordmark {animation:mascot-ignite .28s 1s ease-out backwards}
+  #callout:not([open]) ~ main .sun-halo {animation:sign-on .34s 1s ease-out backwards}
+  #callout:not([open]) ~ main .lens-glint {animation:lens-pass 3s 1.87s linear infinite both}
+  #callout:not([open]) ~ main .mascot-sign::after {animation:glasses-spark 3s 1.64s ease-out infinite both}
   @keyframes stage-ignite {from{opacity:0}to{opacity:1}}
   @keyframes mascot-ignite {
     from{opacity:.42;filter:brightness(.58) saturate(.52)}
@@ -515,12 +519,10 @@ body.contact-open{overflow:hidden}.flying-print{position:fixed;z-index:95;pointe
   }
 }
 
-.door-policy{position:absolute;top:max(12px,env(safe-area-inset-top));left:max(6%,env(safe-area-inset-left));display:flex;gap:16px;align-items:center}
-.door-policy a{display:flex;align-items:center;min-height:44px;color:#f0e3fc;text-decoration:underline;text-underline-offset:3px;font:600 13px system-ui;text-shadow:0 2px 4px #090716}
-@media(max-height:540px),(max-width:390px){.door-policy{top:max(5px,env(safe-area-inset-top));left:max(12px,env(safe-area-inset-left));gap:10px}.door-policy a{font-size:12px}.door-skip{top:max(5px,env(safe-area-inset-top));right:max(8px,env(safe-area-inset-right));font-size:11px}}
+@media(max-height:540px),(max-width:390px){.door-skip{top:max(5px,env(safe-area-inset-top));right:max(8px,env(safe-area-inset-right));font-size:11px}}
 .site-bar.menu-ready nav{max-height:calc(100vh - 64px);max-height:calc(100dvh - 64px);overflow-y:auto;overscroll-behavior:contain}
 .legal details{scroll-margin-top:24px;overflow-wrap:anywhere}
-.legal summary{min-height:44px;padding:10px 0;color:#ffadd5}
+.legal summary{min-height:44px;padding:10px 0;color:#ffadd5;font:600 .8125rem/1.5 system-ui;cursor:pointer}
 .legal details h3{margin:1.25em 0 .35em;color:#adfff4;font-size:1.1rem}
 .legal details p{line-height:1.6;margin:.6rem 0 1rem}
 .legal details a{text-decoration:underline;text-underline-offset:3px;color:#adfff4}
@@ -566,9 +568,8 @@ body.contact-open{overflow:hidden}.flying-print{position:fixed;z-index:95;pointe
     <div class="bay-edge" aria-hidden="true"></div>
   </div>
   <button type="button" class="door-skip">Überspringen ↗</button>
-  <nav class="door-policy" aria-label="Rechtliches"><a href="#impressum">Impressum</a><a href="#datenschutz">Datenschutz</a></nav>
 </dialog>
-<a class="skip" href="#termine">Zu den Terminen</a><header class="site-bar"><div class="wrap"><a class="site-brand" href="#top" aria-label="Miami Mice – Startseite">Miami <b>Mice</b></a><button type="button" class="menu-switch" aria-controls="site-menu" aria-expanded="false" hidden>Menü <span aria-hidden="true" class="menu-icon"></span></button><nav id="site-menu" aria-label="Hauptnavigation"><a href="#management">Vorwort vom Management</a><a href="#termine">Termine</a><a href="#kalender">Kalender</a><a href="#fotoshooting">Miami-Reise</a><a href="#girls">Unsere Girls</a><a href="./vorschau-3ad449ecae3a3e900f82c198-links.html">Nützliche Links</a><a href="#impressum">Impressum</a><a href="#datenschutz">Datenschutz</a><button class="door-replay" type="button" hidden>↻ Tor erneut öffnen</button></nav></div></header>
+<a class="skip" href="#termine">Zu den Terminen</a><header class="site-bar"><div class="wrap"><a class="site-brand" href="#top" aria-label="Miami Mice – Startseite">Miami <b>Mice</b></a><button type="button" class="menu-switch" aria-controls="site-menu" aria-expanded="false" hidden>Menü <span aria-hidden="true" class="menu-icon"></span></button><nav id="site-menu" aria-label="Hauptnavigation"><a href="#management">Vorwort vom Management</a><a href="#termine">Termine</a><a href="#kalender">Kalender</a><a href="#fotoshooting">Miami-Reise</a><a href="#girls">Unsere Girls</a><a href="./vorschau-3ad449ecae3a3e900f82c198-links.html">Nützliche Links</a><button class="door-replay" type="button" hidden>↻ Tor erneut öffnen</button></nav></div></header>
 <script>
 (() => {
   const door = document.getElementById('callout');
@@ -604,11 +605,6 @@ body.contact-open{overflow:hidden}.flying-print{position:fixed;z-index:95;pointe
     if (event.animationName === 'raise-shutter') dismiss();
   });
   skip.onclick = dismiss;
-  door.querySelectorAll('.door-policy a').forEach(link => {
-    link.addEventListener('click', event => {
-      if (!event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey) dismiss(event);
-    });
-  });
   door.addEventListener('cancel', event => {
     event.preventDefault();
     dismiss();
