@@ -286,7 +286,7 @@ body.contact-open{overflow:hidden}.flying-print{position:fixed;z-index:95;pointe
   background:linear-gradient(108deg,transparent 15%,#91ffff88 38%,#fff 49%,#ffe4fc 54%,#ff7ac433 76%,transparent 90%) 0 0 / 8% 100% no-repeat;
 }
 @keyframes sign-on {
-  from { opacity:.15 }
+  from { opacity:0 }
   37% { opacity:1 }
   to { opacity:.72 }
 }
@@ -308,11 +308,19 @@ body.contact-open{overflow:hidden}.flying-print{position:fixed;z-index:95;pointe
   0%,12%,25%,100% { opacity:0; transform:translate(-50%,-50%) scale(.36) rotate(9deg) }
   17% { opacity:.85; transform:translate(-50%,-50%) scale(1) rotate(9deg) }
 }
-@media (prefers-reduced-motion:no-preference) {
-  #callout[open] ~ main .sun-halo { opacity:.15 }
-  #callout:not([open]) ~ main .visual:not(.lights-out) .sun-halo { animation:sign-on .34s ease-out }
-  #callout:not([open]) ~ main .visual:not(.lights-out) .lens-glint {animation:lens-pass 3s .35s linear infinite both}
-  #callout:not([open]) ~ main .visual:not(.lights-out) .mascot-sign::after {animation:glasses-spark 3s .35s ease-out infinite both}
+/* Reveal the scene, then sweep the glasses. Opening the gate again resets the sequence. */
+@media (prefers-reduced-motion:no-preference) and (forced-colors:none) {
+  #callout[open] ~ main .sun-halo { opacity:0 }
+  #callout:not([open]) ~ main .visual::before {animation:stage-ignite .32s .5s ease-out backwards}
+  #callout:not([open]) ~ main .mascot-sign {animation:mascot-ignite .28s .5s ease-out backwards}
+  #callout:not([open]) ~ main .sun-halo {animation:sign-on .34s .5s ease-out backwards}
+  #callout:not([open]) ~ main .lens-glint {animation:lens-pass 3s .83s linear infinite both}
+  #callout:not([open]) ~ main .mascot-sign::after {animation:glasses-spark 3s .83s ease-out infinite both}
+  @keyframes stage-ignite {from{opacity:0}to{opacity:1}}
+  @keyframes mascot-ignite {
+    from{opacity:.42;filter:brightness(.58) saturate(.52)}
+    to{opacity:1;filter:brightness(1) saturate(1)}
+  }
 }
 /* The next show and the two optional controls share the left hero column. */
 .gig { width:100%; margin-top:18px; text-align:left }
@@ -410,7 +418,7 @@ body.contact-open{overflow:hidden}.flying-print{position:fixed;z-index:95;pointe
 #water-game .crew-select[data-portrait="static"] span{display:inline-block;vertical-align:middle}
 #water-game #bud-note{display:inline-block;vertical-align:middle;margin-left:4px;padding:2px 4px;border-radius:5px;color:#abfff3;background:#101522;font:700 10px/1.25 Arial,sans-serif;white-space:nowrap}
 @media(max-width:520px){#water-game .crew-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-/* Compact switches. The light affects only the artwork, never the text or controls. */
+/* Game sound switch. */
 .neon-switch:not([hidden]){
   display:inline-flex;align-items:center;justify-content:center;gap:6px;
   flex:none;min-height:44px;min-width:44px;padding:5px 9px;
@@ -426,23 +434,6 @@ body.contact-open{overflow:hidden}.flying-print{position:fixed;z-index:95;pointe
 .neon-switch[aria-pressed="true"] b::after{content:"an"}
 .neon-switch:focus-visible,#water-game .game-exit:focus-visible{outline:3px solid #fff;outline-offset:2px}
 .neon-switch:active{background:#3c2946}
-#stage-light{position:absolute;z-index:3;right:0;top:0;flex-direction:column;gap:3px;width:70px;min-height:50px;font-size:11px}
-@media(max-width:720px){
-  #stage-light{right:-5vw;top:-10px;min-height:46px;width:62px;font-size:10px}
-}
-.hero .visual.lights-out::before,.lights-out .sun-halo,.lights-out .lens-glint,.lights-out .mascot-sign::after{visibility:hidden}
-.lights-out .mascot-sign{opacity:.46}
-.hero .lights-out .mascot-sign .mouse{filter:saturate(.52)}
-.visual.relit .mascot-sign::before{
-  content:"";position:absolute;inset:-8%;z-index:-1;opacity:.65;pointer-events:none;
-  background:radial-gradient(ellipse 32% 24% at 68% 18%,#ff338fa1,transparent),
-    radial-gradient(ellipse 25% 20% at 15% 76%,#22f7ffb8,transparent);
-}
-@media (prefers-reduced-motion:no-preference){
-  .visual .mascot-sign{transition:opacity .23s ease-out}
-  .visual.relit .mascot-sign::before{animation:neon-ignite .35s ease-out}
-  @keyframes neon-ignite{from{opacity:0}55%{opacity:1}to{opacity:.65}}
-}
 #water-game .game-top{gap:8px}
 #water-game .game-top>div{flex:1}
 #game-sound{width:92px}
@@ -670,9 +661,7 @@ body.contact-open{overflow:hidden}.flying-print{position:fixed;z-index:95;pointe
 <button class="hose" type="button" hidden aria-description="Tippen für einen Wasserstoß."><b>SPRITZEN</b><small>Für Dauerstrahl halten</small></button>
 </div>
 </div>
-<div class="visual"><button id="stage-light" class="neon-switch" type="button" aria-label="Licht" aria-pressed="true" title="Licht ausschalten" hidden>
-<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 16c0-3-3.3-3.5-3.3-8a6.3 6.3 0 0 1 12.6 0C18.3 12.5 15 13 15 16zM9.5 19h5M11 22h2"/><path class="switch-on" d="M2 5l1 1m18 0 1-1M1 11h2m18 0h2"/><path class="switch-off" d="M3 21 21 3"/></svg>
-<span>Licht <b aria-hidden="true"></b></span></button><div class="orbit"></div><div class="orbit inner"></div><div class="mascot-sign"><span class="sun-halo" aria-hidden="true"></span><img class="mouse" width="1374" height="1145" fetchpriority="high" decoding="async" src="./mm-fast-7c392-asset-4ee603db0e.webp" alt=""><span class="lens-glint" aria-hidden="true"></span></div><div class="particles" aria-hidden="true"><i style="--x:0%;--y:0%;--d:0.00s;--t:3s"></i><i style="--x:37%;--y:23%;--d:-0.71s;--t:4s"></i><i style="--x:74%;--y:46%;--d:-1.42s;--t:5s"></i><i style="--x:14%;--y:69%;--d:-2.13s;--t:6s"></i><i style="--x:51%;--y:6%;--d:-2.84s;--t:3s"></i><i style="--x:88%;--y:29%;--d:-3.55s;--t:4s"></i><i style="--x:28%;--y:52%;--d:-4.26s;--t:5s"></i><i style="--x:65%;--y:75%;--d:-4.97s;--t:6s"></i><i style="--x:5%;--y:12%;--d:-5.68s;--t:3s"></i><i style="--x:42%;--y:35%;--d:-6.39s;--t:4s"></i><i style="--x:79%;--y:58%;--d:-7.10s;--t:5s"></i><i style="--x:19%;--y:81%;--d:-7.81s;--t:6s"></i><i style="--x:56%;--y:18%;--d:-8.52s;--t:3s"></i><i style="--x:93%;--y:41%;--d:-9.23s;--t:4s"></i><i style="--x:33%;--y:64%;--d:-9.94s;--t:5s"></i><i style="--x:70%;--y:1%;--d:-10.65s;--t:6s"></i><i style="--x:10%;--y:24%;--d:-11.36s;--t:3s"></i><i style="--x:47%;--y:47%;--d:-12.07s;--t:4s"></i><i style="--x:84%;--y:70%;--d:-12.78s;--t:5s"></i><i style="--x:24%;--y:7%;--d:-13.49s;--t:6s"></i></div></div>
+<div class="visual"><div class="orbit"></div><div class="orbit inner"></div><div class="mascot-sign"><span class="sun-halo" aria-hidden="true"></span><img class="mouse" width="1374" height="1145" fetchpriority="high" decoding="async" src="./mm-fast-7c392-asset-4ee603db0e.webp" alt=""><span class="lens-glint" aria-hidden="true"></span></div><div class="particles" aria-hidden="true"><i style="--x:0%;--y:0%;--d:0.00s;--t:3s"></i><i style="--x:37%;--y:23%;--d:-0.71s;--t:4s"></i><i style="--x:74%;--y:46%;--d:-1.42s;--t:5s"></i><i style="--x:14%;--y:69%;--d:-2.13s;--t:6s"></i><i style="--x:51%;--y:6%;--d:-2.84s;--t:3s"></i><i style="--x:88%;--y:29%;--d:-3.55s;--t:4s"></i><i style="--x:28%;--y:52%;--d:-4.26s;--t:5s"></i><i style="--x:65%;--y:75%;--d:-4.97s;--t:6s"></i><i style="--x:5%;--y:12%;--d:-5.68s;--t:3s"></i><i style="--x:42%;--y:35%;--d:-6.39s;--t:4s"></i><i style="--x:79%;--y:58%;--d:-7.10s;--t:5s"></i><i style="--x:19%;--y:81%;--d:-7.81s;--t:6s"></i><i style="--x:56%;--y:18%;--d:-8.52s;--t:3s"></i><i style="--x:93%;--y:41%;--d:-9.23s;--t:4s"></i><i style="--x:33%;--y:64%;--d:-9.94s;--t:5s"></i><i style="--x:70%;--y:1%;--d:-10.65s;--t:6s"></i><i style="--x:10%;--y:24%;--d:-11.36s;--t:3s"></i><i style="--x:47%;--y:47%;--d:-12.07s;--t:4s"></i><i style="--x:84%;--y:70%;--d:-12.78s;--t:5s"></i><i style="--x:24%;--y:7%;--d:-13.49s;--t:6s"></i></div></div>
 
 </div><canvas class="water-spray" aria-hidden="true"></canvas></section>
 <section id="termine" class="section wrap tour"><div class="lead"><h2>Einsatzplan</h2><p>Hier trifft sich die Crew. Mit dem Plus speicherst du einen Termin in deinem Kalender.</p></div><ol class="list"><li data-kind="internal" data-day="2026-12-19"><time datetime="2026-12-19" aria-label="19.12.2026"><b>19</b><small>DEZ 26</small></time><div><span class="meta">SA / intern</span><h3>Weihnachtsfeier</h3></div><button class="save" aria-label="Weihnachtsfeier am 19.12.2026 im Kalender speichern" title="Im Kalender speichern" data-title="Weihnachtsfeier">＋</button></li><li data-kind="show" data-day="2027-01-09"><time datetime="2027-01-09" aria-label="09.01.2027"><b>09</b><small>JAN 27</small></time><div><span class="meta">SA / Sponsheim</span><h3>Damensitzung</h3></div><button class="save" aria-label="Damensitzung am 09.01.2027 im Kalender speichern" title="Im Kalender speichern" data-title="Damensitzung · Sponsheim">＋</button></li><li data-kind="show" data-day="2027-01-15"><time datetime="2027-01-15" aria-label="15.01.2027"><b>15</b><small>JAN 27</small></time><div><span class="meta">FR</span><h3>Hexensitzung und Budenheim</h3></div><button class="save" aria-label="Hexensitzung und Budenheim am 15.01.2027 im Kalender speichern" title="Im Kalender speichern" data-title="Hexensitzung und Budenheim">＋</button></li><li id="bkv-headliner" data-kind="show" data-day="2027-01-22"><time datetime="2027-01-22" aria-label="22.01.2027"><b>22</b><small>JAN 27</small></time><div><span class="meta">FR / BKV Bingen</span><h3>Damensitzung</h3><span class="tour-headliner"><span>Für eine Nacht in Bingen ·</span> <strong class="tour-spotlight">Markus Habig</strong></span></div><button class="save" aria-label="Damensitzung am 22.01.2027 im Kalender speichern" title="Im Kalender speichern" data-title="Damensitzung · BKV Bingen">＋</button></li><li data-kind="show" data-day="2027-01-23"><time datetime="2027-01-23" aria-label="23.01.2027"><b>23</b><small>JAN 27</small></time><div><span class="meta">SA / Dietersheim</span><h3>Familiensitzung</h3><span class="tour-headliner"><span>Für eine Nacht in Bingen ·</span> <strong class="tour-spotlight">Markus Habig</strong></span></div><button class="save" aria-label="Familiensitzung am 23.01.2027 im Kalender speichern" title="Im Kalender speichern" data-title="Familiensitzung · Dietersheim">＋</button></li><li data-kind="show" data-day="2027-01-29"><time datetime="2027-01-29" aria-label="29.01.2027"><b>29</b><small>JAN 27</small></time><div><span class="meta">FR / Dietersheim</span><h3>Bixesitzung</h3><span class="tour-headliner"><span>Für eine Nacht in Bingen ·</span> <strong class="tour-spotlight">Markus Habig</strong></span></div><button class="save" aria-label="Bixesitzung am 29.01.2027 im Kalender speichern" title="Im Kalender speichern" data-title="Bixesitzung · Dietersheim">＋</button></li><li data-kind="show" data-day="2027-01-31"><time datetime="2027-01-31" aria-label="31.01.2027"><b>31</b><small>JAN 27</small></time><div><span class="meta">SO / Büdesheim</span><h3>Kreppelkaffee</h3></div><button class="save" aria-label="Kreppelkaffee am 31.01.2027 im Kalender speichern" title="Im Kalender speichern" data-title="Kreppelkaffee · Büdesheim">＋</button></li><li data-kind="show" data-day="2027-02-05"><time datetime="2027-02-05" aria-label="05.02.2027"><b>05</b><small>FEB 27</small></time><div><span class="meta">FR / Bingerbrück</span><h3>Kreppelkaffee</h3><span class="tour-headliner"><span>Für eine Nacht in Bingen ·</span> <strong class="tour-spotlight">Markus Habig</strong></span></div><button class="save" aria-label="Kreppelkaffee am 05.02.2027 im Kalender speichern" title="Im Kalender speichern" data-title="Kreppelkaffee · Bingerbrück">＋</button></li></ol></section>
@@ -775,15 +764,6 @@ document.querySelector('.list').addEventListener('click',e=>{
  const link=document.createElement('a');link.href=url;link.download='miami-mice-'+day+'.ics';document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),60000);stampDate(button.closest('li'));
 });
 const motionPreferences=matchMedia('(prefers-reduced-motion: reduce)');
-const lightButton=document.querySelector('#stage-light');
-lightButton.hidden=false;
-lightButton.addEventListener('click',()=>{
-  const stage=lightButton.closest('.visual');
-  const on=!stage.classList.toggle('lights-out');
-  stage.classList.toggle('relit',on);
-  lightButton.setAttribute('aria-pressed',String(on));
-  lightButton.title=on?'Licht ausschalten':'Licht einschalten';
-});
 const parts=new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Berlin',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date());
 const datePart=type=>parts.find(p=>p.type===type).value;
 const today=[datePart('year'),datePart('month'),datePart('day')].join('-');
