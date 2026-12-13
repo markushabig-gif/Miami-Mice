@@ -39,7 +39,7 @@ html.quiet *,html.quiet *:before,html.quiet *:after{animation:none!important;tra
 .hose{position:absolute;left:4%;bottom:10%;z-index:2;min-height:44px;padding:9px 11px;transform:rotate(-5deg);border:1px solid var(--mint);background:#071822;color:var(--mint);box-shadow:3px 3px #074a51;font:800 11px var(--mono);text-transform:uppercase;letter-spacing:.5px}.hose span{font:bold 16px Arial}.hose:hover,.hose:focus-visible,.spraying .hose{background:var(--mint);color:var(--ink)}.jet{position:absolute;pointer-events:none;z-index:3;left:calc(3% + 94% * .23);top:79%;width:55%;height:0}.jet i{position:absolute;right:100%;top:0;width:var(--dist);height:3px;opacity:0;transform-origin:100% 50%;background:linear-gradient(90deg,transparent,#83fcff 30%,#eaffff 80%,#4acbfc);border-radius:80%;box-shadow:0 0 6px #31d3ff}.spraying .jet i{animation:water .63s var(--delay) ease-out 2}.spraying .jet i:nth-child(2n){height:2px;filter:blur(1px)}@keyframes water{0%{opacity:0;transform:rotate(var(--angle)) scaleX(.05)}25%{opacity:.9}75%{opacity:.7}100%{opacity:0;transform:rotate(var(--angle)) scaleX(1.2) translateX(-20%)}}@media(max-width:720px){.hose{left:-3%;bottom:10%;font-size:9px;padding:6px 9px}.jet{left:23%;top:82%}}
 /* Station 27: night skyline and practical light effects */
 :root{--ink:#0c0815;--line:#3f314f;--mint:#8bfff1;--purple:#b784ff}
-header{background:linear-gradient(100deg,#110c1c,#21132a);border-color:#503653}.hero{background:#1a0b2b}.scene{position:absolute;inset:0;background:center 32%/cover no-repeat url('./mm-fast-7c392-asset-391bcf996a.webp');filter:grayscale(1) contrast(1.16);mix-blend-mode:luminosity;opacity:.56;mask-image:linear-gradient(92deg,#0004,#000 70%),linear-gradient(transparent,#000);mask-composite:intersect;pointer-events:none}.hero:after{z-index:0;background:linear-gradient(0deg,#190827 0%,transparent 24%,transparent 87%,#130b25b3),linear-gradient(90deg,#120921c2,transparent 76%)}.cockpit{z-index:1}.hero-copy{isolation:isolate}.hero-copy h1{mix-blend-mode:screen}.hero-copy h1 img{filter:drop-shadow(0 4px 15px #f416aa40)}.floor{z-index:1;height:24%}.glow{z-index:1}.smoke,.beacons{position:absolute;inset:0;pointer-events:none}.smoke{overflow:hidden}.smoke i{position:absolute;left:-25%;width:90%;height:60%;bottom:-22%;border-radius:50%;background:radial-gradient(ellipse,#bc82ed66,transparent 62%);animation:smoulder 18s ease-in-out infinite alternate}.smoke i+i{left:32%;bottom:3%;animation-delay:-10s}.beacons{opacity:.35;background:conic-gradient(from 268deg at 100% 84%,transparent 0 7deg,#b78aff66 12deg,transparent 20deg),conic-gradient(from 72deg at 0% 65%,transparent 0 6deg,#ec41ae55 11deg,transparent 19deg);animation:beacon 9s ease-in-out infinite alternate}.alarm-on .beacons{opacity:1;background:radial-gradient(ellipse at top right,#c17aff99,transparent 64%),radial-gradient(ellipse at bottom left,#ff258a88,transparent 65%);animation:dispatch-light 1.6s ease-in-out 2}.alarm-on .orbit{border-color:#e5c7ff}.hero .visual{perspective:850px}.hero .mouse{filter:drop-shadow(0 12px 18px #2c0242)}
+header{background:linear-gradient(100deg,#110c1c,#21132a);border-color:#503653}.hero{background:#1a0b2b}.scene{position:absolute;inset:0;background:center 32%/cover no-repeat url('./mm-fast-7c392-asset-391bcf996a.webp');filter:grayscale(1) contrast(1.16);mix-blend-mode:luminosity;opacity:.56;mask-image:linear-gradient(92deg,#0004,#000 70%),linear-gradient(transparent,#000);mask-composite:intersect;pointer-events:none}.hero:after{z-index:0;background:linear-gradient(0deg,#190827 0%,transparent 24%,transparent 87%,#130b25b3),linear-gradient(90deg,#120921c2,transparent 76%)}.cockpit{z-index:1}.hero-copy{isolation:isolate}.hero-copy h1{mix-blend-mode:screen}.hero-copy h1 img{filter:drop-shadow(0 4px 15px #f416aa40)}.floor{z-index:1;height:24%}.glow{z-index:1}.smoke,.beacons{position:absolute;inset:0;pointer-events:none}.smoke{overflow:hidden}.smoke i{position:absolute;left:-25%;width:90%;height:60%;bottom:-22%;border-radius:50%;background:radial-gradient(ellipse,#bc82ed66,transparent 62%);animation:smoulder 18s ease-in-out infinite alternate}.smoke i+i{left:32%;bottom:3%;animation-delay:-10s}.beacons{opacity:.35;background:conic-gradient(from 268deg at 100% 84%,transparent 0 7deg,#b78aff66 12deg,transparent 20deg),conic-gradient(from 72deg at 0% 65%,transparent 0 6deg,#ec41ae55 11deg,transparent 19deg);animation:beacon 9s ease-in-out infinite alternate}.alarm-on .beacons{opacity:1;background:radial-gradient(ellipse at top right,#c17aff99,transparent 64%),radial-gradient(ellipse at bottom left,#ff258a88,transparent 65%);animation:dispatch-light 1.6s ease-in-out 2}.alarm-on .orbit{border-color:#e5c7ff}.hero .visual{perspective:850px}
 @keyframes smoulder{to{transform:translate(30%,-15%) scale(1.15)}}@keyframes beacon{to{transform:scale(1.09) skewY(-4deg);opacity:.67}}@keyframes dispatch-light{0%,100%{opacity:.35}50%{opacity:1}}
 .radio{position:relative;z-index:2;background:linear-gradient(105deg,#21132f,#160e24 70%,#291439);border-block:1px solid #724d85}.radio-panel{display:flex;align-items:center;gap:clamp(15px,4vw,60px);padding-block:12px;min-height:96px}.radio-panel button{display:flex;align-items:center;gap:13px;background:transparent;border:0;padding:0;color:var(--paper);text-align:left;perspective:380px}.radio-panel button[hidden]{display:none}.patch{position:relative;display:grid;align-content:center;justify-items:center;width:62px;height:69px;flex:none;line-height:1;clip-path:polygon(50% 0,100% 15%,94% 67%,78% 85%,50% 100%,23% 85%,6% 67%,0 15%);background:linear-gradient(145deg,#f1caff,#ad59e4 35%,#633796 66%,#e8beff);color:#eee0ff;transform:rotateY(var(--turn,0deg)) rotateX(var(--tilt,0deg));transition:transform .15s}.patch:before{content:'';position:absolute;inset:3px;background:linear-gradient(125deg,#471453,#1c1036 68%,#6b275e);clip-path:inherit;z-index:-1}.patch{isolation:isolate}.patch small{font:800 8px var(--mono);letter-spacing:1px}.patch b{font:italic 1000 34px/.96 var(--display);letter-spacing:-3px}.alarm-label{font:800 12px var(--mono);text-transform:uppercase;white-space:nowrap}.alarm-label i{color:var(--pink)}.transmission{border-left:1px solid #6f4776;padding-left:clamp(15px,3vw,38px)}.freq{display:flex;align-items:center;gap:7px;text-transform:uppercase;letter-spacing:1.8px;color:#e2abff;font:700 10px var(--mono)}.signal{display:flex;align-items:end;height:11px;gap:2px}.signal i{width:3px;height:4px;background:var(--mint)}.signal i:nth-child(2){height:6px}.signal i:nth-child(3){height:8px}.signal i:nth-child(4){height:11px}.transmission p{margin:5px 0 0;font:600 15px/1.35 var(--mono)}.wave{height:42px;display:flex;align-items:center;gap:3px;margin-left:auto}.wave i{height:var(--h);width:3px;background:linear-gradient(var(--purple),var(--pink));transform:scaleY(.28);opacity:.6}.alarm-on .wave i{opacity:1;animation:meter .65s var(--d) ease-in-out infinite alternate}@keyframes meter{to{transform:scaleY(1)}}
 .marquee{background:linear-gradient(100deg,#c696ff,#ff75c2 70%,#e6a1ff)}.tour .list{border-top:2px solid #9569b4}.list li.row-in{animation:dispatch-row .42s ease-out backwards}.list li.upcoming{border-left-color:var(--purple);background:linear-gradient(105deg,#622b7c66,transparent 90%)}.upcoming .meta:after,.upcoming time{color:#ddaeff}@keyframes dispatch-row{from{transform:translateY(11px);opacity:.5}}
@@ -53,24 +53,12 @@ header{background:linear-gradient(100deg,#110c1c,#21132a);border-color:#503653}.
 /* Station 27 */
 html:has(#callout[open]) { overflow:hidden }
 #callout {
-  --gap:min(31vh, 42vw, 270px);
-  --gap:min(31dvh, 42vw, 270px);
-  --lift:1.75s;
   position:fixed; inset:0; width:100%; max-width:none; height:100vh; height:100dvh;
   max-height:none; padding:0; margin:0; overflow:hidden; border:0;
   background:transparent; color:#fff4fc; overscroll-behavior:contain;
 }
 #callout:not([open]) { display:none }
 #callout::backdrop { background:transparent }
-.bay-night {
-  position:absolute; inset:0; overflow:hidden;
-  background:radial-gradient(ellipse 90% 29% at 50% 92%,#149fc0,#093556 50%,#08091a 93%);
-}
-.bay-night::before {
-  content:""; position:absolute; inset:calc(100% - var(--gap)*.32) 0 0;
-  background:linear-gradient(#54f8ff,transparent 4%,#0c1229 85%),
-    repeating-linear-gradient(0deg,#4be5ff55 0 1px,transparent 2px 8px);
-}
 .shutter {
   position:absolute; inset:0; display:grid; place-items:center; isolation:isolate;
   background:
@@ -123,16 +111,13 @@ html:has(#callout[open]) { overflow:hidden }
   font:700 clamp(11px,3.2vw,17px)/1.45 var(--mono); letter-spacing:.125em;
   margin:0; color:#acfff7; text-transform:uppercase;
 }
-.bay-open, .dance-cue {
+.bay-open {
   display:flex; align-items:center; justify-content:center; gap:13px;
   margin-top:clamp(20px,3.8vh,35px); min-height:52px; min-width:min(64vw,244px);
   border:1px solid #ffbcdf; border-radius:9px; box-shadow:0 4px #a13069,0 4px 24px #ee257954;
   color:#2a0c21; background:linear-gradient(#ffabd5,#ff64ac); touch-action:manipulation;
   font:900 italic clamp(19px,4vw,24px)/1 var(--display); text-transform:uppercase; letter-spacing:-.03em;
 }
-.dance-cue { display:none; font-size:clamp(15px,3vw,21px); color:#16112a; background:#95fbfc; border-color:white; box-shadow:0 0 18px #03e1f266 }
-.opening .dance-cue { display:flex }
-.opening .bay-open { display:none }
 .bay-open:hover { background:#ffbddd }
 .bay-open:active { transform:translateY(3px); box-shadow:0 1px #a13069 }
 .door-skip {
@@ -140,42 +125,20 @@ html:has(#callout[open]) { overflow:hidden }
   min-height:44px; padding:0 14px; font:700 13px var(--mono);
   color:#fff3fb; background:#0d0a1fee; border:1px solid #806880; border-radius:22px;
 }
-.boot-line {
-  position:absolute; bottom:calc(var(--gap)*.21); left:50%; transform:translateX(-50%);
-  width:min(95vw,var(--gap)*5.2,1040px); display:flex; justify-content:space-around;
+#callout.opening .shutter {
+  animation:raise-shutter .62s cubic-bezier(.26,.65,.33,1) both;
+  pointer-events:none;
 }
-.boot-line svg { width:18%; overflow:visible; color:#ffe266; filter:drop-shadow(0 5px 3px #050921aa) }
-.boot-line .offbeat { color:#ff599f }
-.boots { transform-origin:50% 90%; transform:scaleX(.55) }
-#callout.opening .shutter { animation:raise-shutter var(--lift) both }
-#callout.opening .bay-edge { box-shadow:0 0 16px 6px #01eaff,0 0 54px 17px #008cff; border-bottom-color:white }
-#callout.opening .bay-night { animation:reveal-stage var(--lift) both }
-#callout.opening .boots { animation:step-left .34s .36s ease-out both }
-#callout.opening .offbeat .boots { animation:step-right .37s .59s ease-out both }
+#callout.opening .bay-edge { border-bottom-color:#daffff; box-shadow:0 0 14px 3px #0cefff,0 0 32px 6px #008cff80 }
 @keyframes raise-shutter {
-  0% { transform:translateY(0) }
-  7% { transform:translateY(-10px) }
-  23%,68% { transform:translateY(calc(-1 * var(--gap))) }
-  100% { transform:translateY(calc(-100% - 90px)) }
-}
-@keyframes reveal-stage { 0%,66% {opacity:1} 79% {opacity:.95} 100% {opacity:0} }
-@keyframes step-left {
-  0% { transform:scaleX(.55) }
-  50% { transform:translate(-6%,-10%) rotate(-9deg) scaleX(.86) }
-  85% { transform:translateX(-7%) scaleY(.94) }
-  100% { transform:translateX(-7%) }
-}
-@keyframes step-right {
-  0% { transform:scaleX(.55) }
-  45% { transform:translate(6%,-18%) rotate(12deg) scaleX(-.75) }
-  80% { transform:translateX(4%) scale(-1,.92) }
-  100% { transform:translateX(4%) scaleX(-1) }
+  from { transform:translateY(0) }
+  to { transform:translateY(calc(-100% - 48px)) }
 }
 @media (max-height:540px) {
   .station-sign { padding:14px 8px; width:min(76vw,410px) }
   .station-emblem { width:min(21vh,100px) }
   .station-sign h2 { font-size:min(10vw,11vh); margin:5px 0 }
-  .bay-open, .dance-cue { min-height:44px; margin-top:12px; font-size:17px }
+  .bay-open { min-height:44px; margin-top:12px; font-size:17px }
   .door-skip { top:5px; right:5px; font-size:11px }
 }
 @media (max-height:330px) {
@@ -229,7 +192,10 @@ header.site-bar { position:relative; z-index:12; background:var(--ui-night); bor
 .site-bar nav a::before,.site-bar nav a::after { content:none }
 @keyframes menu-slide { from { opacity:0; transform:translateY(-8px) } }
 .hero { background:radial-gradient(ellipse at 68% 48%,#26132e,#100d19 73%) }
-.hero .visual::before { content:""; position:absolute; inset:-13%; z-index:-1; pointer-events:none; background:radial-gradient(ellipse at 32% 38%,#ff198747,transparent 56%),radial-gradient(ellipse at 72% 54%,#16eddd40,transparent 52%); transform:translateY(var(--halo-y,0px)) }
+.hero .visual::before {
+  content:""; position:absolute; inset:-12%; z-index:-1; pointer-events:none;
+  background:radial-gradient(ellipse at 50% 42%,#f312964d,transparent 66%);
+}
 .trip-nav .arrow,.calendar .arrow,.list .save,.door-replay { color:var(--ui-action) }
 .section h2,.section h2 em { color:var(--ui-pink) }
 .memo h2 { color:#782753 }
@@ -246,7 +212,7 @@ header.site-bar { position:relative; z-index:12; background:var(--ui-night); bor
 .trip-frame[aria-current="true"] img,.trip-frame:hover img { opacity:1 }
 .trip-frame:focus-visible,.menu-switch:focus-visible { outline:2px solid white; outline-offset:1px }
 .trip-nav { padding-top:4px }.trip-nav output { font-size:13px }
-@media(prefers-reduced-motion:reduce){.site-bar.menu-ready nav{animation:none}.hero .visual::before{transform:none}}
+@media(prefers-reduced-motion:reduce){.site-bar.menu-ready nav{animation:none}}
 </style><style>#hero-title{position:relative;touch-action:pan-y}
 .chrome-reflex{position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .15s;mix-blend-mode:screen;mask-size:100% 100%;-webkit-mask-size:100% 100%;background:linear-gradient(107deg,transparent 35%,#9afaff99 44%,white 49%,#ffb4ec 52%,transparent 62%) no-repeat;background-size:34% 100%;background-position:var(--shine,50%) center}
 #hero-title.shining .chrome-reflex{opacity:.98}
@@ -294,26 +260,36 @@ body.contact-open{overflow:hidden}.flying-print{position:fixed;z-index:95;pointe
 </style><style>#game-scene{cursor:crosshair;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}.game-report[hidden]{display:none!important}.game-glass,.game-glass *{pointer-events:none}</style><style>
 /* The overlays share the mascot's intrinsic proportions at every breakpoint. */
 .mascot-sign { position:relative; isolation:isolate; width:94%; }
-.hero .mascot-sign .mouse { display:block; width:100%; height:auto; }
-.hero .visual::before {
-  background:radial-gradient(ellipse at 50% 43%,#f3129635,transparent 65%);
+.hero .mascot-sign .mouse {
+  display:block; width:100%; height:auto;
+  filter:drop-shadow(0 0 clamp(3px,.45vw,7px) #ff388f9c);
 }
-.sun-halo { position:absolute; pointer-events:none; inset:0; z-index:-1; }
+.sun-halo {
+  position:absolute; pointer-events:none; inset:0; z-index:-1; opacity:.72;
+  background:
+    radial-gradient(ellipse 13% 17% at 50% 11%,#3afaff77,transparent),
+    radial-gradient(ellipse 20% 24% at 68% 19%,#ff408947,transparent);
+}
 .sun-halo::before {
-  content:""; position:absolute; left:4.6%; top:3%; width:90%; aspect-ratio:1;
-  border-radius:50%; box-shadow:0 0 9px 2px #ff288679,0 0 33px 6px #f8238a63,0 0 60px 9px #ed00772a;
-  mask-image:linear-gradient(black 54%,transparent 86%);
+  content:""; position:absolute; left:-10.8%; top:-16%; width:120%; aspect-ratio:1;
+  background:radial-gradient(circle closest-side,
+    transparent 71%,#ff45acbd 75%,#ffb4ea 76%,#ff258fc9 77.5%,#ff007f59 82%,transparent);
+  mask-image:linear-gradient(black 52%,transparent 77%);
 }
 .sun-halo::after {
-  content:""; position:absolute; left:-17%; top:63%; width:55%; height:38%;
-  background:radial-gradient(ellipse,#68fff080 0%,#1de6f448 22%,transparent 67%);
+  content:""; position:absolute; left:-15%; top:61%; width:53%; height:40%;
+  background:radial-gradient(ellipse,#a9ffffb8 0%,#0bf4ff69 29%,#009dff31 48%,transparent 69%);
 }
 .lens-glint {
   position:absolute; inset:0; pointer-events:none; opacity:0;
   clip-path:polygon(31.3% 37.4%,38.8% 36.2%,41.2% 34.8%,51.6% 32.7%,51% 39.4%,48.7% 42.2%,44% 43.1%,42.1% 41.7%,40.1% 37.8%,39% 39%,37.1% 44.6%,34.4% 45%,32.7% 43.4%);
   background:linear-gradient(108deg,transparent 15%,#91ffff88 38%,#fff 49%,#ffe4fc 54%,#ff7ac433 76%,transparent 90%) 0 0 / 8% 100% no-repeat;
 }
-@keyframes sign-on { from {opacity:.12} to {opacity:1} }
+@keyframes sign-on {
+  from { opacity:.15 }
+  37% { opacity:1 }
+  to { opacity:.72 }
+}
 /* Brief neon sweep with a rest until the next three-second cycle. */
 @keyframes lens-pass {
   0% { opacity:0; background-position:25% 0 }
@@ -333,8 +309,8 @@ body.contact-open{overflow:hidden}.flying-print{position:fixed;z-index:95;pointe
   17% { opacity:.85; transform:translate(-50%,-50%) scale(1) rotate(9deg) }
 }
 @media (prefers-reduced-motion:no-preference) {
-  #callout[open] ~ main .sun-halo {opacity:.12}
-  #callout:not([open]) ~ main .sun-halo {animation:sign-on .48s ease-out both}
+  #callout[open] ~ main .sun-halo { opacity:.15 }
+  #callout:not([open]) ~ main .sun-halo { animation:sign-on .34s ease-out }
   #callout:not([open]) ~ main .lens-glint {animation:lens-pass 3s .35s linear infinite both}
   #callout:not([open]) ~ main .mascot-sign::after {animation:glasses-spark 3s .35s ease-out infinite both}
 }
@@ -475,36 +451,6 @@ body.contact-open{overflow:hidden}.flying-print{position:fixed;z-index:95;pointe
 }
 </style></head><body id="top">
 <dialog id="callout" aria-labelledby="call-title" aria-describedby="dispatch">
-  <div class="bay-night" aria-hidden="true">
-    <svg width="0" height="0" xmlns="http://www.w3.org/2000/svg">
-      <defs>
-        <linearGradient id="rubber">
-          <stop stop-color="#474865"/><stop offset=".25" stop-color="#232038"/><stop offset=".7" stop-color="#0b0f21"/><stop offset="1" stop-color="#324963"/>
-        </linearGradient>
-        <g id="fire-boot" stroke="#070815" stroke-linejoin="round" stroke-width="2">
-          <path fill="#242231" d="M39 -200H82L80 27 38 22Z"/>
-          <path fill="url(#rubber)" d="M36 3H83L80 60 84 85 78 91H6Q3 80 10 74L30 65 38 49Z"/>
-          <path fill="currentColor" d="M34 4H85V16H34ZM37 42H81V50H37Z"/>
-          <path fill="#dee5f4" stroke="none" d="M35 8H84V12H35ZM40 54H78V57H40Z"/>
-          <path fill="#0a1022" d="M6 86H84V97H62L57 93H43L39 97H5Z"/>
-          <path fill="none" stroke="#a9eeff" d="M10 81Q12 77 24 75M8 88H79M42 21L41 37"/>
-          <path fill="none" stroke="#955d80" d="M75 20V39M31 69L47 77M36 63L51 70"/>
-          <path fill="none" stroke="#465476" stroke-width="3" d="M11 94H16M22 94H27M33 94H38M67 94H72M76 94H81"/>
-        </g>
-        <g id="dancer">
-          <use href="#fire-boot" transform="translate(26 -3) scale(.78 .95)" opacity=".87"/>
-          <use href="#fire-boot" transform="translate(0 0) scale(.8 1)"/>
-        </g>
-      </defs>
-    </svg>
-    <div class="boot-line">
-      <svg viewBox="0 0 100 100"><use class="boots" href="#dancer"/></svg>
-      <svg viewBox="0 0 100 100"><use class="boots" href="#dancer"/></svg>
-      <svg viewBox="0 0 100 100"><use class="boots" href="#dancer"/></svg>
-      <svg viewBox="0 0 100 100" class="offbeat"><use class="boots" href="#dancer"/></svg>
-      <svg viewBox="0 0 100 100"><use class="boots" href="#dancer"/></svg>
-    </div>
-  </div>
   <div class="shutter">
     <div class="station-sign">
       <svg viewBox="0 0 180 120" class="station-emblem" aria-label="Miami Mice" role="img">
@@ -536,7 +482,6 @@ body.contact-open{overflow:hidden}.flying-print{position:fixed;z-index:95;pointe
           <path d="M2 11L10 3 18 11M2 18L10 10 18 18" fill="none" stroke="currentColor" stroke-width="3"/>
         </svg>
       </button>
-      <div class="dance-cue" aria-hidden="true"><svg width="20" height="14" viewBox="0 0 20 14"><path d="M19 7H2L8 1M2 7L8 13" fill="none" stroke="currentColor" stroke-width="2"/></svg>Alle nach links!</div>
     </div>
     <div class="bay-edge" aria-hidden="true"></div>
   </div>
@@ -570,10 +515,10 @@ body.contact-open{overflow:hidden}.flying-print{position:fixed;z-index:95;pointe
   door.querySelector('.bay-open').onclick = () => {
     skip.focus({preventScroll:true});
     door.classList.add('opening');
-    fallback = setTimeout(dismiss, 2000);
+    fallback = setTimeout(dismiss, 900);
   };
   door.addEventListener('animationend', event => {
-    if (event.animationName === 'reveal-stage') dismiss();
+    if (event.animationName === 'raise-shutter') dismiss();
   });
   skip.onclick = dismiss;
   door.addEventListener('cancel', event => {
@@ -630,7 +575,7 @@ body.contact-open{overflow:hidden}.flying-print{position:fixed;z-index:95;pointe
 <button class="hose" type="button" hidden aria-label="Spritzen. Tippen für einen Wasserstoß, gedrückt halten für Dauerstrahl."><b>SPRITZEN</b><small>Für Dauerstrahl halten</small></button>
 </div>
 </div>
-<div class="visual"><div class="orbit"></div><div class="orbit inner"></div><div class="mascot-sign"><span class="sun-halo" aria-hidden="true"></span><img class="mouse" fetchpriority="high" decoding="async" src="./mm-fast-7c392-asset-4ee603db0e.webp" alt=""><span class="lens-glint" aria-hidden="true"></span></div><div class="particles" aria-hidden="true"><i style="--x:0%;--y:0%;--d:0.00s;--t:3s"></i><i style="--x:37%;--y:23%;--d:-0.71s;--t:4s"></i><i style="--x:74%;--y:46%;--d:-1.42s;--t:5s"></i><i style="--x:14%;--y:69%;--d:-2.13s;--t:6s"></i><i style="--x:51%;--y:6%;--d:-2.84s;--t:3s"></i><i style="--x:88%;--y:29%;--d:-3.55s;--t:4s"></i><i style="--x:28%;--y:52%;--d:-4.26s;--t:5s"></i><i style="--x:65%;--y:75%;--d:-4.97s;--t:6s"></i><i style="--x:5%;--y:12%;--d:-5.68s;--t:3s"></i><i style="--x:42%;--y:35%;--d:-6.39s;--t:4s"></i><i style="--x:79%;--y:58%;--d:-7.10s;--t:5s"></i><i style="--x:19%;--y:81%;--d:-7.81s;--t:6s"></i><i style="--x:56%;--y:18%;--d:-8.52s;--t:3s"></i><i style="--x:93%;--y:41%;--d:-9.23s;--t:4s"></i><i style="--x:33%;--y:64%;--d:-9.94s;--t:5s"></i><i style="--x:70%;--y:1%;--d:-10.65s;--t:6s"></i><i style="--x:10%;--y:24%;--d:-11.36s;--t:3s"></i><i style="--x:47%;--y:47%;--d:-12.07s;--t:4s"></i><i style="--x:84%;--y:70%;--d:-12.78s;--t:5s"></i><i style="--x:24%;--y:7%;--d:-13.49s;--t:6s"></i></div></div>
+<div class="visual"><div class="orbit"></div><div class="orbit inner"></div><div class="mascot-sign"><span class="sun-halo" aria-hidden="true"></span><img class="mouse" width="1374" height="1145" fetchpriority="high" decoding="async" src="./mm-fast-7c392-asset-4ee603db0e.webp" alt=""><span class="lens-glint" aria-hidden="true"></span></div><div class="particles" aria-hidden="true"><i style="--x:0%;--y:0%;--d:0.00s;--t:3s"></i><i style="--x:37%;--y:23%;--d:-0.71s;--t:4s"></i><i style="--x:74%;--y:46%;--d:-1.42s;--t:5s"></i><i style="--x:14%;--y:69%;--d:-2.13s;--t:6s"></i><i style="--x:51%;--y:6%;--d:-2.84s;--t:3s"></i><i style="--x:88%;--y:29%;--d:-3.55s;--t:4s"></i><i style="--x:28%;--y:52%;--d:-4.26s;--t:5s"></i><i style="--x:65%;--y:75%;--d:-4.97s;--t:6s"></i><i style="--x:5%;--y:12%;--d:-5.68s;--t:3s"></i><i style="--x:42%;--y:35%;--d:-6.39s;--t:4s"></i><i style="--x:79%;--y:58%;--d:-7.10s;--t:5s"></i><i style="--x:19%;--y:81%;--d:-7.81s;--t:6s"></i><i style="--x:56%;--y:18%;--d:-8.52s;--t:3s"></i><i style="--x:93%;--y:41%;--d:-9.23s;--t:4s"></i><i style="--x:33%;--y:64%;--d:-9.94s;--t:5s"></i><i style="--x:70%;--y:1%;--d:-10.65s;--t:6s"></i><i style="--x:10%;--y:24%;--d:-11.36s;--t:3s"></i><i style="--x:47%;--y:47%;--d:-12.07s;--t:4s"></i><i style="--x:84%;--y:70%;--d:-12.78s;--t:5s"></i><i style="--x:24%;--y:7%;--d:-13.49s;--t:6s"></i></div></div>
 
 </div><canvas class="water-spray" aria-hidden="true"></canvas></section>
 <section id="termine" class="section wrap tour"><div class="lead"><h2>Einsatzplan</h2><p>Hier trifft sich die Crew. Mit dem Plus speicherst du einen Termin in deinem Kalender.</p><p class="tour-lineup-note">Vorprogramm: Miami Mice.</p></div><ol class="list"><li data-kind="internal" data-day="2026-12-19"><time datetime="2026-12-19" aria-label="19.12.2026"><b>19</b><small>DEZ 26</small></time><div><span class="meta">SA / intern</span><h3>Weihnachtsfeier</h3></div><button class="save" aria-label="Weihnachtsfeier am 19.12.2026 im Kalender speichern" title="Im Kalender speichern" data-title="Weihnachtsfeier">＋</button></li><li data-kind="show" data-day="2027-01-09"><time datetime="2027-01-09" aria-label="09.01.2027"><b>09</b><small>JAN 27</small></time><div><span class="meta">SA / Sponsheim</span><h3>Damensitzung</h3></div><button class="save" aria-label="Damensitzung am 09.01.2027 im Kalender speichern" title="Im Kalender speichern" data-title="Damensitzung · Sponsheim">＋</button></li><li data-kind="show" data-day="2027-01-15"><time datetime="2027-01-15" aria-label="15.01.2027"><b>15</b><small>JAN 27</small></time><div><span class="meta">FR</span><h3>Hexensitzung und Budenheim</h3></div><button class="save" aria-label="Hexensitzung und Budenheim am 15.01.2027 im Kalender speichern" title="Im Kalender speichern" data-title="Hexensitzung und Budenheim">＋</button></li><li id="bkv-headliner" data-kind="show" data-day="2027-01-22"><time datetime="2027-01-22" aria-label="22.01.2027"><b>22</b><small>JAN 27</small></time><div><span class="meta">FR / BKV Bingen</span><h3>Damensitzung</h3><span class="tour-headliner"><span>Für eine Nacht in Bingen ·</span> <strong class="tour-spotlight">Markus Habig</strong></span></div><button class="save" aria-label="Damensitzung am 22.01.2027 im Kalender speichern" title="Im Kalender speichern" data-title="Damensitzung · BKV Bingen">＋</button></li><li data-kind="show" data-day="2027-01-23"><time datetime="2027-01-23" aria-label="23.01.2027"><b>23</b><small>JAN 27</small></time><div><span class="meta">SA / Dietersheim</span><h3>Familiensitzung</h3><span class="tour-headliner"><span>Für eine Nacht in Bingen ·</span> <strong class="tour-spotlight">Markus Habig</strong></span></div><button class="save" aria-label="Familiensitzung am 23.01.2027 im Kalender speichern" title="Im Kalender speichern" data-title="Familiensitzung · Dietersheim">＋</button></li><li data-kind="show" data-day="2027-01-29"><time datetime="2027-01-29" aria-label="29.01.2027"><b>29</b><small>JAN 27</small></time><div><span class="meta">FR / Dietersheim</span><h3>Bixesitzung</h3><span class="tour-headliner"><span>Für eine Nacht in Bingen ·</span> <strong class="tour-spotlight">Markus Habig</strong></span></div><button class="save" aria-label="Bixesitzung am 29.01.2027 im Kalender speichern" title="Im Kalender speichern" data-title="Bixesitzung · Dietersheim">＋</button></li><li data-kind="show" data-day="2027-01-31"><time datetime="2027-01-31" aria-label="31.01.2027"><b>31</b><small>JAN 27</small></time><div><span class="meta">SO / Büdesheim</span><h3>Kreppelkaffee</h3></div><button class="save" aria-label="Kreppelkaffee am 31.01.2027 im Kalender speichern" title="Im Kalender speichern" data-title="Kreppelkaffee · Büdesheim">＋</button></li><li data-kind="show" data-day="2027-02-05"><time datetime="2027-02-05" aria-label="05.02.2027"><b>05</b><small>FEB 27</small></time><div><span class="meta">FR / Bingerbrück</span><h3>Kreppelkaffee</h3><span class="tour-headliner"><span>Für eine Nacht in Bingen ·</span> <strong class="tour-spotlight">Markus Habig</strong></span></div><button class="save" aria-label="Kreppelkaffee am 05.02.2027 im Kalender speichern" title="Im Kalender speichern" data-title="Kreppelkaffee · Bingerbrück">＋</button></li></ol></section>
@@ -991,23 +936,6 @@ document.addEventListener('keydown', event => {
     setMenu(false);
     menuSwitch.focus();
   }
-});
-
-const halo = document.querySelector('.hero .visual');
-let haloFrame = 0;
-function moveHalo() {
-  haloFrame = 0;
-  const offset = motionPreferences.matches ? 0 : Math.min(20,Math.max(0,window.scrollY * .055));
-  halo.style.setProperty('--halo-y', offset + 'px');
-}
-function queueHalo() {
-  if (!haloFrame) haloFrame = requestAnimationFrame(moveHalo);
-}
-if (!motionPreferences.matches) window.addEventListener('scroll',queueHalo,{passive:true});
-motionPreferences.addEventListener('change', () => {
-  window.removeEventListener('scroll',queueHalo);
-  if (!motionPreferences.matches) window.addEventListener('scroll',queueHalo,{passive:true});
-  moveHalo();
 });
 
 const trip = document.querySelector('.trip-strip');
