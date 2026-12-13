@@ -320,9 +320,9 @@ body.contact-open{overflow:hidden}.flying-print{position:fixed;z-index:95;pointe
   #callout[open] ~ main .mascot-sign,
   #callout[open] ~ main .wordmark {opacity:.42;filter:brightness(.58) saturate(.52)}
   #callout:not([open]) ~ main .visual::before {animation:stage-ignite .32s 1s ease-out backwards}
-  #callout:not([open]) ~ main .mascot-sign,
+  #callout:not([open]) ~ main .mascot-sign {animation:mascot-ignite .21s 1s ease-out backwards}
   #callout:not([open]) ~ main .wordmark {animation:mascot-ignite .28s 1s ease-out backwards}
-  #callout:not([open]) ~ main .sun-halo {animation:sign-on .34s 1s ease-out backwards}
+  #callout:not([open]) ~ main .sun-halo {animation:sign-on .255s 1s ease-out backwards}
   #callout:not([open]) ~ main .lens-glint {animation:lens-pass 3s 1.87s linear infinite both}
   #callout:not([open]) ~ main .mascot-sign::after {animation:glasses-spark 3s 1.64s ease-out infinite both}
   @keyframes stage-ignite {from{opacity:0}to{opacity:1}}
